@@ -1,0 +1,75 @@
+<div>
+  <%= render "top_nav"%>
+  <div class="flex items-center justify-between">
+    <p class="text-xs text-gray-500 font-normal py-1.5">You can manage admin users access from this page. Manage other employees permissions from the <%=link_to "peoples page", users_path, class:"text-osguard-blue font-bold hover:underline"%></p>
+    <%= link_to new_user_path, data: {turbo_frame: "modal"}, class:"flex items-center rounded-md text-osguard-blue py-1.5 px-2.5 osguard-blue text-center text-sm font-medium hover:text-sky-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" do %>
+    
+      <svg class="mr-2" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#clip0_2040_2186)">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99961 2.4001C5.35453 2.4001 2.39961 5.35502 2.39961 9.0001C2.39961 12.6452 5.35453 15.6001 8.99961 15.6001C12.6447 15.6001 15.5996 12.6452 15.5996 9.0001C15.5996 5.35502 12.6447 2.4001 8.99961 2.4001ZM0.599609 9.0001C0.599609 4.36091 4.36042 0.600098 8.99961 0.600098C13.6388 0.600098 17.3996 4.36091 17.3996 9.0001C17.3996 13.6393 13.6388 17.4001 8.99961 17.4001C4.36042 17.4001 0.599609 13.6393 0.599609 9.0001Z" fill="#1959A6"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99961 5.1001C9.49667 5.1001 9.89961 5.50304 9.89961 6.0001V12.0001C9.89961 12.4972 9.49667 12.9001 8.99961 12.9001C8.50255 12.9001 8.09961 12.4972 8.09961 12.0001V6.0001C8.09961 5.50304 8.50255 5.1001 8.99961 5.1001Z" fill="#1959A6"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M5.09961 9.0001C5.09961 8.50304 5.50255 8.1001 5.99961 8.1001H11.9996C12.4967 8.1001 12.8996 8.50304 12.8996 9.0001C12.8996 9.49715 12.4967 9.9001 11.9996 9.9001H5.99961C5.50255 9.9001 5.09961 9.49715 5.09961 9.0001Z" fill="#1959A6"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_2040_2186">
+        <rect width="18" height="18" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+
+        Add user
+
+      <% end %>
+  </div>
+
+  <div class="mt-8">
+    <div class="w-full">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <table class="min-w-full bg-white border border-gray-200 rounded-md border-separate border-spacing-0 table-auto overflow-hidden">
+          <thead>
+            <tr>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8">Name</th>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 pr-3 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter">Last Aproval</th>
+              <th scope="col" class="sticky top-0 z-10 hidden border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5  text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter sm:table-cell">Last Logged In</th>
+              <th scope="col" class="sticky top-0 z-10 hidden border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter lg:table-cell">Role</th>
+            </tr>
+          </thead>
+                
+          <tbody>   
+               <% if @users.empty? %>
+            <td colspan="4" class="font-semibold text-gray-900 backdrop-blur backdrop-filter text-center text-os">
+              <br><br><br>
+              You have not onboarded any users. Add a new user or connect to your HRMS 
+            </td>
+          <% else %>
+
+            <% @users.each do |user| %>
+
+              <tr>
+              <td class="whitespace-nowrap border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium sm:pl-6 lg:pl-8">
+              <p class="text-gray-600 leading-5"> <%=user.first_name + " " + user.last_name %></p>
+              </td>
+              <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-sm text-gray-500 font-semibold sm:table-cell capitalize">T@ziru.ventures</td>
+              <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-sm text-gray-700 sm:table-cell text-left font-medium"> Feb 25th, 2023</td>
+              <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-sm text-gray-700 sm:table-cell text-left"> 
+                <span class="px-5 py-2 border border-gray-300 rounded inline-flex items-center gap-3 text-gray-500">
+                <%= user.role%>
+                  <svg class="" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1L5 5L9 1" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+               </span>
+
+              </td>
+            </tr>
+              
+            <% end %> 
+           <% end %>
+
+          </tbody>
+          
+
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

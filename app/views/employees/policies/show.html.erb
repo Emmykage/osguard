@@ -1,0 +1,37 @@
+<%= render 'shared/dialog' do %>
+
+    <div class="flex justify-center sm:mt-0 sm:flex sm:flex-col gap-2">
+        <div class="px-3 py-3 min-w-full sm:px-2">
+            <div class="flex items-start justify-end space-x-3">
+                <div class="flex h-5 items-center">
+                    <%= link_to "#",   data: { action: "click->modal#closeModal" }, class:"relative text-gray-300 hover:text-gray-500" do %>
+                    <span class="absolute -inset-2.5"></span>
+                    <span class="sr-only">Close panel</span>
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    <%end%>
+                </div>
+            </div>
+        </div> 
+
+        <div class="px-2 py-3 flex justify-center min-h-full"> 
+            <div class="w-full max-w-6xl">
+                <h2 class="font-semibold text-2xl text-gray-900 px-2"> <%= @policy.name%> </h2>
+                <p class="text-sm text-gray-500 px-2 pb-6"> Published on <%= format_date(@policy.current_version.date_published) %> </p>
+
+                <% if @policy.current_version.document_type == 'document' %>
+                    <embed src="<%= url_for(@policy.current_version.file) %>" type="application/pdf" width="100%" height="600" zoom="65">
+                <% else %>
+                    <div class="p-3">
+                    <%= @policy.current_version.content %>
+                    </div>
+                <% end %>
+            </div>  
+        </div>
+    </div>
+
+    <div class="bg-gray-50 flex justify-end px-4 py-4 bottom-0">
+        <%= button_to "Accept Policy", accept_employees_policy_path(@policy.current_version.id), method: :post, data: { turbo: false }, class: "hidden rounded-md bg-blue-800 px-3 py-2 text-sm font-semibold text-gray-100 shadow-sm ring-1 ring-inset ring-gray-300 hover:text-gray-900 hover:bg-gray-100 sm:block" %>
+    </div>  
+<%end%>

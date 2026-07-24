@@ -1,0 +1,22 @@
+<%= render "shared/modal" do %>    
+  <div class="bg-gray-50 px-4 py-6 sm:px-6 border-b">
+    <div class="flex items-start justify-between space-x-3">
+      <div class="space-y-1">
+        <h2 class="text-xl font-bold leading-6 text-gray-900 text-center" id="slide-over-title">New group</h2>
+        </div>
+        <div class="flex h-7 items-center">
+          <%= link_to "#",   data: { action: "click->modal#closeModal" }, class:"relative text-gray-300 hover:text-gray-500" do %>
+            <span class="absolute -inset-2.5"></span>
+            <span class="sr-only">Close panel</span>
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          <%end%>
+      </div>
+    </div>
+  </div> 
+ <div class="px-4 mt-10 mx-5 flex flex-col flex-1">
+      <%= render "form", group: @group %>  
+  </div> 
+
+<%end%>

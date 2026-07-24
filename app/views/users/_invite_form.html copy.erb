@@ -1,0 +1,74 @@
+<%= form_with(model: user, id: "user_form", class:"flex-1 flex flex-col justify-between", data: { turbo_frame: "_top"}) do |form| %>
+  <div>
+    <% if user.errors.any? %>
+    
+    <div class="rounded-md bg-red-50 p-4 my-4">
+      <div class="flex">
+
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h2 class="text-sm font-medium text-red-800"><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h2>
+
+          <ul>
+            <% user.errors.each do |error| %>
+              <li><h3 class="text-sm font-medium text-red-800"><%= error.full_message %></h3></li>
+            <% end %>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+    <% end %>
+      <div class="flex mb-6 gap-3">
+        <div class="w-full md:w-1/2 md:mb-0" >
+          <%= form.label :First_Name, class: "block text-sm text-gray-700 font-medium"  %>
+          <%= form.text_field :first_name, class:"appearance-none block w-full  text-gray-700 border border-gray-300 rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white", id:"grid-first-name" %>
+        </div>
+
+        <div class="w-full md:w-1/2">
+          <%= form.label :Last_Name,  class: "block text-sm text-gray-700 font-medium" %>
+          <%= form.text_field :last_name, class:"appearance-none block w-full text-gray-700 border border-gray-300  rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white", id:"grid-first-name" %>
+        </div>
+      </div>
+
+      <div class="w-full mb-6">
+        <%= form.label :Email_address,class: "block text-sm text-gray-700 font-medium" %>
+        <%= form.text_field :email, class:"appearance-none block w-full  text-gray-700 border border-gray-300  rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white" %>
+      </div>
+      
+      <div class="w-full mb-6 dropdown">
+        <%= form.label :Group, class: "block text-sm text-gray-700 font-medium" %>
+        <%= form.collection_select :group_id, Group.all, :id, :name, prompt: "select group" ,class:"appearance-none block w-full  text-gray-700 border border-gray-300 rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white text-sm",  placeholder:"Engineering" %>
+      </div>
+
+      <div class="w-full mb-6 dropdown">
+        <%= form.label :employment_type, class: "block text-sm text-gray-700 font-medium" %>
+        <%= form.select :employment_type, User.employment_types.keys.map {|key| [key.humanize, key]}, selected: @user.employment_type || :contractor%>
+      </div>
+
+      <div class="w-full md:w-1/2 mb-6">
+        
+        <%= form.label :role, class: "block text-sm text-gray-700 font-medium" %>
+        <span class="block text-xs text-gray-500 font-medium mb-4">Assign a role to this user</span>
+        
+        <%= form.radio_button :role, :employee%><span class="text-sm mb-3 rounde"> Employee </span> <br /><br/>
+        <%= form.radio_button :role, :admin%> <span class="text-sm"> Admin </span><br />
+    
+      </div>
+    </div>
+    <div class="pb-3">
+      <hr/>
+      <div class="flex justify-end gap-2">
+        <%= link_to "Cancel", "#",  data: {controller: "slider", action: "slider#close"}, class:"bg-gray-200 py-2.5 px-6 text-sm font-semibold text-gray-900 my-3 border rounded py-2 px-3 hover:bg-gray-200 hover:text-gray-900 transition duration-300 ease" %>
+        <%= form.submit "Save", class:"bg-btn-blue text-white text-sm font-semibold my-3 border rounded-md py-2.5 px-6 hover:bg-gray-200 hover:text-gray-900 transition duration-300 ease	"%>
+      </div>
+    </div>
+    </div>
+<% end %>
+
+
+<%# model: post, url: user_posts_path, method: :post, local: true, scope: :post %>

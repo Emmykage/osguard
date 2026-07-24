@@ -1,0 +1,17 @@
+<tr>
+  <td class="whitespace-nowrap border-b border-gray-200 py-2 pl-3 pr-3 text-sm font-normal sm:pl-6 lg:pl-8">
+
+  <p class="font-medium text-gray-600 leading-5"> <%= user.first_name + " " + user.last_name %></p>
+  <p class=" text-xs text-gray-500 leading-5"> <%= user.email%></p>
+  </td>
+  <td class="whitespace-nowrap  border-b border-gray-200 hidden px-3 py-4 text-sm text-gray-900 font-normal sm:table-cell capitalize"><%= user.group_name %></td>
+  
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-3 text-sm text-gray-600 sm:table-cell text-left"><span class="rounded-xl  text-xs border border-gray-200 py-1 px-2.5"> <span class= "text-base <%=set_empt_status(user.status)%>"> &#x2022;</span> <span>&nbsp<%= user.status %></span></span></td>
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-3 lg:table-cell text-sm text-gray-600/90 font-normal"><%= user.onboarding_date ? user.onboarding_date.strftime("%b %d, %Y") : "-" %></td>
+  <!---->
+  <td class="whitespace-nowrap border-b border-gray-200 px-3 py-3 text-sm font-normal text-sm text-gray-600/90 "><span class="flex items-center"> <p class="font-normal">Completed</p> </span></td>
+  <!---->
+  <td class="relative whitespace-nowrap border-b border-gray-200 py-3 pr-4 pl-3 text-right text-sm sm:pr-8 lg:pr-8">
+  <%= link_to "View", user_path(user.id), data: {turbo_frame: "modal"}, class: "text-indigo-600 hover:text-indigo-900 p-2 rounded text-sm font-medium font-semibold" %>
+  </td>
+</tr>

@@ -1,0 +1,43 @@
+<%= form_with(model: policy) do |form| %>
+  <% if policy.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(policy.errors.count, "error") %> prohibited this policy from being saved:</h2>
+
+      <ul>
+        <% policy.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.text_field :description %>
+  </div>
+
+
+
+  <div>
+    
+    <%= form.label :author, style: "display: block" %>
+    <%= form.collection_select :author_id, User.all, :id, :first_name, prompt: "Select author" %>
+ 
+  </div>     
+
+  <div>
+    <%= form.label :review_period, style: "display: block" %>
+    <%= form.select :review_period, Policy.review_periods.keys.map {|key| [key.humanize, key]}, selected: @policy.review_period || :quarterly %>
+  </div>
+
+
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

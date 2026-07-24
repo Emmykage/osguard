@@ -1,0 +1,105 @@
+<%= form_with(model: @vendor, url: vendors_path, class: "max-w-3xl") do |form| %>
+    <div class="max-w-2xl">
+      <div class="flex flex-col sm:flex-row gap-6 sm:gap-14">
+        <div class="mb-4 w-full text-sm">
+          <%= form.label :Organisation_Name, class: "block font-bold mb-2 text-gray-600 capitalize font-medium " %>
+          <%= form.text_field :name, class: "w-full border border-gray-300 rounded-md p-1.5 text-sm" %>
+        </div>
+
+        <div class="mb-4 w-full text-sm">
+          <%= form.label :website, class: "block font-bold mb-2 text-gray-600 capitalize font-medium" %>
+          <%= form.text_field :website, class: "w-full border border-gray-300 rounded-md p-1.5 text-sm" %>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-6 sm:gap-14 justify-between text-sm">
+        <div class="mb-4 w-full">
+          <%= form.label :account_owner_id, class: "block font-bold mb-2 text-gray-600 capitalize font-medium" %>
+          <%= form.select :account_owner_id, options_for_select(User.all.map { |owner| [owner.first_name, owner.id] }), {}, class: "w-full border border-gray-300 rounded-md p-1.5 text-sm" %>
+        </div>
+
+        <div class="mb-4 w-full">
+          <%= form.label :date_of_engagement, class: "block font-bold mb-2 text-gray-600 capitalize font-medium" %>
+          <%= form.date_field :engagement_date, class: "w-full border border-gray-300 rounded-md p-1.5 text-sm" %>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-between gap-6 sm:gap-14 text-sm">
+        <div class="mb-4 w-full">
+          <%= form.label :description_of_service, class: "block font-bold mb-2 text-gray-600 capitalize font-medium" %>
+          <%= form.text_area :description, class: "w-full border border-gray-300 rounded-md p-2" %>
+        </div>
+
+        <div class="mb-4 bg-gre-400 w-full">
+          <%= form.label :authentication_type, class: "block font-bold mb-2 text-gray-600 capitalize font-medium" %>
+          <%= form.select :auth_type, options_for_select(Vendor.auth_types.keys.map { |key| [key.humanize, key] }), {}, class: "w-full border border-gray-300 rounded-md p-1.5 text-sm" %>
+        </div>
+      </div>
+    </div>
+ 
+
+    <div class="mt-8 w-full">
+      <h2 class="font-semibold text-xl">Compliance Information</h2>
+      <p class="text-xs text-gray-500 py-3">What type of data does this vendor store or process for your company?</p>
+
+      <%= form.fields_for :data_classification do |dc_fields| %>
+      <div class="flex ">
+        <div class="w-full">
+          <h3 class="my-4 font-medium text-xs"> Confidential Corporate information </h3>
+
+        
+        
+          <div class="mb-4 flex items-center gap-4 ">
+            <%= dc_fields.check_box :employee_data, class: "flex-items-center rounded-sm" %>
+
+            <%= dc_fields.label :employee_data, 'Employment data', class: "block font-bold rounded-sm font-normal text-xs text-gray" %>
+          </div>
+
+          <div class="mb-4 flex items-center gap-4">
+            <%= dc_fields.check_box :corporate_data, class: "flex-items-center rounded-sm" %>
+
+            <%= dc_fields.label :corporate_data, 'Corporate proprietary information', class: "block font-bold rounded-sm font-normal text-xs text-gray" %>
+          </div>
+        </div>
+        <div class="w-full ">
+          <h3 class="my-4 font-medium text-xs ">Sensitive employee or customer information</h3>      
+            
+          <div class="mb-4 flex gap-4">
+            <%= dc_fields.check_box :customer_data, class: "flex-items-center rounded-sm" %>
+            <%= dc_fields.label :customer_data, 'Public customer information', class: "block font-bold rounded-sm font-normal text-xs text-gray" %>
+          </div>
+
+          <div class="mb-4 flex items-center gap-4">
+            <%= dc_fields.check_box :personal_data, class: "flex-items-center rounded-sm" %>
+            <%= dc_fields.label :personal_data, 'Personal identifiable Information', class: "block font-bold rounded-sm font-normal text-xs text-gray" %>
+          </div>
+
+          <div class="mb-4 flex gap-4">
+            <%= dc_fields.check_box :healthcare_data, class: "flex-items-center rounded-sm" %>
+
+            <%= dc_fields.label :healthcare_data, 'Healthcare data', class: "block font-bold rounded-sm font-normal text-xs text-gray" %>
+          </div>
+
+          <div class="mb-4 flex gap-4">
+              <%= dc_fields.check_box :payments_data, class: "flex-items-center rounded-sm border-gray-500" %>
+              <%= dc_fields.label :payments_data, 'Cardholder or payments data', class: "block font-bold rounded-sm font-normal text-xs text-gray" %>
+          </div>
+
+        </div>
+      </div>
+
+
+        
+        <% end %>
+      </div>
+        <div class="my-6">
+          <p class="text-gray-500 text-sm font-normal my-6">What risk level is this vendor to your business operations?</p>
+       
+          <%= form.radio_button :risk, :Low%><span class="text-xs mb-3 rounde ml-3"> Low </span> <br />
+          <%= form.radio_button :risk, :Medium%> <span class="text-sm ml-3"> Medium </span><br />
+          <%= form.radio_button :risk, :High%><span class="text-sm mb-3 ml-3"> High </span> <br /><br/>
+    
+     </div>
+
+      <div class="mt-6 ml-auto block text-right mb-3">
+        <%= form.submit "Create Vendor", class: "bg-osguard-blue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+      </div>
+    <% end %>

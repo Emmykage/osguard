@@ -1,0 +1,44 @@
+<tr>
+  <td class="whitespace-nowrap border-b border-gray-200 py-4 pl-4 pr-3 text-left text-sm font-medium text-black sm:pl-6 lg:pl-8">
+  <%= policy.name.capitalize %>
+  </td>
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-left text-sm ttext-gray-500 sm:table-cell">
+    <div class="flex items-center justify-end gap-x-2 sm:justify-start">
+      <div class= "<%= status_color(policy.status?.capitalize) %>" >
+        <div class="h-1.5 w-1.5 rounded-full bg-current"></div>
+      </div>
+      <div class="hidden text-gray-600 sm:block"> <%= policy.status?.capitalize %> </div>
+    </div>
+  </td>
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-left text-sm text-gray-500 sm:table-cell"> <%= policy.active? ? format_date(policy.published_at) : " - "  %> </td>
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-left text-sm text-gray-500 sm:table-cell"> <%= policy.active? ? format_date(policy.next_review_date) : " - "  %> </td>
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-left text-sm text-gray-600/80 lg:table-cell"> 
+    <% "v#{policy.current_version.version}" if policy.active? %>
+  </td>
+  <td class="whitespace-nowrap border-b border-gray-200 px-3 py-4 text-left text-sm text-gray-500">
+    
+    <% if policy.status == 'inactive' && policy.source == "system"%>
+    
+    <%= link_to setup_policy_path(policy), data: {turbo_frame: :modal} do%>
+    <span>
+      <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 13L7 7L1 1" stroke="#686464" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+    </span>
+    <%end%>
+
+    <% else %>
+
+    <%= link_to policy_path(policy) do%>
+    <span>
+      <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 13L7 7L1 1" stroke="#686464" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+    </span>
+    <%end%>
+
+    <% end %>
+  </td>
+</tr>

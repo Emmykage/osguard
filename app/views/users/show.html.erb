@@ -1,0 +1,123 @@
+<%= render 'shared/modal' do %>
+
+       <div class=" px-4 py-4 sm:px-6">
+          <div class="flex items-start justify-between space-x-3">
+              <div class="space-y-1">
+                 
+              </div>
+              <div class="flex h-7 items-center">
+                  <%= link_to "#",   data: { action: "click->modal#closeModal" }, class:"relative text-gray-400 hover:text-gray-500" do %>
+                  <span class="absolute -inset-2.5"></span>
+                  <span class="sr-only">Close panel</span>
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  <%end%>
+              </div>
+          </div>
+      </div> 
+      <div class="px-6">
+      <div class="mt-0 flex items-center" id="<%= dom_id @user %>">
+        <div class="flex-1">
+          <h2 class="text-xl font-semibold text-gray-700"> 
+            <%= @user.first_name %>  <%= @user.last_name %>
+          </h2>
+          <p class="text-xs font-medium text-gray-500"><%= @user.email%></p>
+        </div>
+        <div>
+            <%= link_to edit_user_path(@user), class: "flex items-center px-2.5 py-1.5 font-medium bg-gray-800 hover:bg-gray-700 text-white rounded-md text-sm" do%>
+              
+              Edit User
+
+            <%end%>
+        </div>
+      </div>
+      <div class="w-full sm:w-1/2 my-4 text-gray-500">
+        <div class=" mt-5">
+          <div class="flex justify-between items-center font-medium text-sm ">
+            <span class="mb-1 flex-1 text-gray-700 font-medium">Role:</span><span class="flex-1 capitalize text-gray-500 font-medium"> <%= @user.role %></span>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex justify-between items-center text-sm ">
+          <span class="mb-1 flex-1 text-gray-700 font-medium">Start date:</span><span class="mb-1 flex-1 font-medium text-gray-500"><%= @user.onboarding_date ? @user.onboarding_date.strftime("%B %d, %Y") : "-"%></span>
+          </div>
+        </div>
+        <div class="mt-3">
+          <div class="flex justify-between items-center text-sm ">
+          <span class="font-medium mb-1 flex-1 text-gray-700">End date:</span><span class="font-medium mb-1 flex-1"><%= @user.offboarding_date ? @user.offboarding_date.strftime("%B %d, %Y") : "-"%></span>
+          </div>
+        </div>
+        <div class="mt-3 text-sm ">
+          <div class="flex justify-between items-center text-sm">
+            <span class="font-medium mb-1 flex-1 text-gray-700">Group:</span> <span class="font-medium mb-1 flex-1"> <%= @user.group ? @user.group.name.capitalize : "Unassigned" %></span>
+          </div>
+        </div>
+      </div>
+
+    <div class="overflow-hidden relative" data-controller="user-view-nav">
+      <ul class="flex font-medium text-gray-500 text-sm items-center my-6 border-b border-gray-300/50">
+        <li class="relative px-4 py-2 cursor-pointer font-medium h-full text-sky-800 after:absolute after:h-slim after:w-full after:left-0 after:bottom-0 after:bg-sky-800" data-action="click->user-view-nav#slideleft" data-user-view-nav-target="task"><a> Tasks</a></li>
+        <li class="relative px-4 py-2 cursor-pointer"><a data-action="click->user-view-nav#slidemiddle" data-user-view-nav-target="device">Devices </a></li>
+        <li class="relative px-4 py-2 cursor-pointer"><a data-action="click->user-view-nav#slideright" data-user-view-nav-target="checklist">Checklists </a></li>
+      </ul>
+      <div class="grid grid-cols-3 relative w-3xfull" data-user-view-nav-target="view">
+        <div class="">
+      
+          <div class="my-4">
+            <ul>
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+                <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-green-600 font-bold text-green-600 w-4 h-4">&#10003;</span><span class="font-medium text-sm text-gray-500">MDM Installed</span>
+              </li>
+            
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+              <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-gray-500 font-bold text-red-500 w-4 h-4 "></span><span class="flex justify-between flex-1 font-medium text-sm text-gray-500">Accept Policies <span class="text-red-400">Due on 15th Jan, 2023</span> </span>
+              </li>
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+              <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-gray-500 font-bold text-red-500 w-4 h-4"></span><span class="font-medium text-sm text-gray-500">Complete Security Training</span>
+              </li>
+            
+
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-base text-gray-700 font-semibold my-3">Device Name</h3>
+          <div class="flex items-center text-xs gap-3 text-gray-500 font-medium" >
+            <span class="flex items-center gap-2">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.20625 11.7149L0 10.8757V6.99302L4.20622 7.0638L4.20625 11.7149ZM12 6.07608L5.16869 6.193V1.36432L12 -3.33786e-05V6.07608ZM4.20625 6.2075L2.93361e-05 6.27893V2.3969L4.20625 1.55704V6.2075ZM12 13.2708L5.16869 11.9077V7.07898L12 7.19526V13.2708Z" fill="#010002"/>
+              </svg>
+              <span>
+                Windows 11
+              </span>
+            </span>
+          |
+            <span>
+              af4d33 1yf141a1e 828g3rt
+            </span>
+          </div>
+          <div class="my-4">
+            <ul>
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+                <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-green-600 font-bold text-green-600 w-4 h-4">&#10003;</span><span class="font-medium text-sm text-gray-500">MFA Configured</span>
+              </li>
+            
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+                <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-red-500 font-bold text-red-500 w-4 h-4 ">&#x2715;</span><span class="font-medium text-sm text-gray-500">Screen Lock Configured</span>
+              </li>
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+                <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-red-500 font-bold text-red-500 w-4 h-4">&#x2715;</span><span class="font-medium text-sm text-gray-500">Disk Encrypted</span>
+              </li>
+              <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+                <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-red-500 font-bold text-red-500 w-4 h-4">&#x2715;</span><span class="font-medium text-sm text-gray-500">Antivirus Installed</span>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+        <div><h3>Pending</h3></div>
+      </div>     
+      </div> 
+
+<%end%>

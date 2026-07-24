@@ -1,0 +1,223 @@
+<div class="p-8" data-controller="dropdown">
+  <h2 class="font-medium text-xl ">Hi <%= current_user.first_name %>,</h2>
+  <p class="text-sm text-gray-500 font-medium">Glad to have you on Osguard. Complete the steps below to help Ziru stay secure and complianct. </p>
+
+  <div class="p-4 px-0 shadow-md shadow-gray-50 border-gray-100 border-2 my-5  rounded-lg bg-white" >
+    <details class="group">
+      <summary class="flex flex-col justify-between cursor-pointer list-none">
+        <div class="flex justify-between px-6 items-stretch cursor-pointer list-none w-full">
+          <div class="pt-1">
+            <span  class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_task("completed")%>  mr-4 text-center font-bold text-base text-white bg-green-600"><%=set_checker_task('completed')%></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-semibold text-lg text-gray-700">
+              Review and accept policies
+            </h2>
+            <p class="text-xs mb-1 text-gray-500 font-normal" >There are many variations of passages of Lorem Ipsum available</p>
+          </div>
+
+          <div class="text-xs text-gray-600 font-bold flex items-center"> 
+            <span class="transition group-open:rotate-90">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.98828 7.00537L15.9994 12.9943L10.0105 19.0054" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>      
+        </div>
+
+      </summary>
+
+      <div class="mt-5 text-neutral-600 group-open:animate-fadeIn" > 
+        <% @policies.each do |policy| %>
+          <div class="text-xs relative option hover:bg-gray-300 px-8">
+            <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+              <a href="#" class="text-blue-600 text-xs font-medium">View policy</a>
+            </div>
+            <div class="show-strip flex items-center py-2 px-8">
+              <span class="flex justify-center items-center  w-5 h-5 mr-2 text-center font-bold text-base ">
+              <% if policy.status == "Accepted" %>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="green" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+
+              <%else%>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="gray" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              <%end%>
+              </span>
+              <label class="text-xs text-gray-500 leading-5"> <%= policy.policy_name %></label>        
+            </div>
+          </div>
+        <% end %>
+            
+      </div>
+    </details>
+  </div>
+
+  <div class="p-4 px-0 shadow-md shadow-gray-100 border-gray-100 border-2 my-5 rounded-lg bg-white" >
+    <details class="group">
+      <summary class="flex flex-col justify-between cursor-pointer list-none">
+        <div class="flex justify-between px-6 items-stretch cursor-pointer list-none w-full">
+          <div class="pt-1">
+            <span  class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_task("completed")%>  mr-4 text-center font-bold text-base text-white bg-green-600"><%=set_checker_task('completed')%></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-semibold text-lg text-gray-700">
+             Enable multi-factor authentication
+            </h2>
+            <p class="text-xs mb-1 text-gray-500" >There are many variations of passages of Lorem Ipsum available</p>
+
+          </div>
+          <div class="text-xs text-gray-600 font-bold flex items-center"> 
+            <span class="transition group-open:rotate-90">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.98828 7.00537L15.9994 12.9943L10.0105 19.0054" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+            </span>
+          </div>      
+        </div>
+
+      </summary>
+    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn" > 
+      
+            
+    </div>
+    </details>
+  </div>
+
+  <div class="p-4 px-0 shadow-md shadow-gray-100 border-gray-100 border-2 my-5 rounded-lg bg-white" >
+    <details class="group">
+      <summary class="flex flex-col justify-between cursor-pointer list-none">
+       <div class="flex justify-between px-6 items-stretch cursor-pointer list-none w-full">
+          <div class="pt-1">
+            <span  class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_task("completed")%>  mr-4 text-center font-bold text-base text-white bg-green-600"><%=set_checker_task('completed')%></span>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-semibold text-lg text-gray-700">
+              Install device manager
+            </h2>
+            <p class="text-xs mb-1 text-gray-500" >There are many variations of passages of Lorem Ipsum available</p>
+
+          </div>
+          <div class="text-xs text-gray-600 font-bold flex items-center"> 
+            <span class="transition group-open:rotate-90">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.98828 7.00537L15.9994 12.9943L10.0105 19.0054" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+            </span>
+          </div>      
+        </div>
+
+      </summary>
+      <div class="mt-1 text-neutral-600 group-open:animate-fadeIn" > 
+        
+              
+      </div>
+    </details>
+  </div>
+
+  <div class="p-4 px-0 shadow-md shadow-gray-100 border-gray-100 border-2 my-5 rounded-lg bg-white" >
+    <details class="group">
+      <summary class="flex flex-col justify-between cursor-pointer list-none">
+       <div class="flex justify-between gap-3 px-6 items-stretch cursor-pointer list-none w-full">
+          <div class="pt-1">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="9" cy="9" r="9" fill="#BDBDBD"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99988 4.99488C6.78798 4.99488 4.99488 6.78798 4.99488 8.99988C4.99488 11.2118 6.78798 13.0049 8.99988 13.0049C11.2118 13.0049 13.0049 11.2118 13.0049 8.99988C13.0049 6.78798 11.2118 4.99488 8.99988 4.99488ZM4.00488 8.99988C4.00488 6.24122 6.24122 4.00488 8.99988 4.00488C11.7585 4.00488 13.9949 6.24122 13.9949 8.99988C13.9949 11.7585 11.7585 13.9949 8.99988 13.9949C6.24122 13.9949 4.00488 11.7585 4.00488 8.99988Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99988 6.70508C9.27326 6.70508 9.49488 6.9267 9.49488 7.20008V9.00008C9.49488 9.27346 9.27326 9.49508 8.99988 9.49508C8.7265 9.49508 8.50488 9.27346 8.50488 9.00008V7.20008C8.50488 6.9267 8.7265 6.70508 8.99988 6.70508Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.50488 10.8002C8.50488 10.5268 8.7265 10.3052 8.99988 10.3052H9.00438C9.27776 10.3052 9.49938 10.5268 9.49938 10.8002C9.49938 11.0736 9.27776 11.2952 9.00438 11.2952H8.99988C8.7265 11.2952 8.50488 11.0736 8.50488 10.8002Z" fill="white"/>
+            </svg>          </div>
+          <div class="flex-1">
+            <h2 class="font-semibold text-lg text-gray-700">
+              Configure and secure your device
+            </h2>
+            <p class="text-xs mb-1 text-gray-500" >There are many variations of passages of Lorem Ipsum available</p>
+
+          </div>
+          <div class="text-xs text-gray-600 font-bold flex items-center"> 
+            <span class="transition group-open:rotate-90">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.98828 7.00537L15.9994 12.9943L10.0105 19.0054" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+            </span>
+          </div>      
+        </div>
+
+      </summary>
+    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn" > 
+      
+            
+    </div>
+    </details>
+  </div>
+
+  <div class="p-4 px-0 shadow-md shadow-gray-100 border-gray-100 border-2 my-5 rounded-lg bg-white" >
+      <details class="group">
+        <summary class="flex flex-col justify-between cursor-pointer list-none">
+          <div class="flex justify-between gap-3 px-6 items-start font-medium cursor-pointer list-none w-full">
+            <div class="pt-1">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="9" cy="9" r="9" fill="#BDBDBD"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99988 4.99488C6.78798 4.99488 4.99488 6.78798 4.99488 8.99988C4.99488 11.2118 6.78798 13.0049 8.99988 13.0049C11.2118 13.0049 13.0049 11.2118 13.0049 8.99988C13.0049 6.78798 11.2118 4.99488 8.99988 4.99488ZM4.00488 8.99988C4.00488 6.24122 6.24122 4.00488 8.99988 4.00488C11.7585 4.00488 13.9949 6.24122 13.9949 8.99988C13.9949 11.7585 11.7585 13.9949 8.99988 13.9949C6.24122 13.9949 4.00488 11.7585 4.00488 8.99988Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99988 6.70508C9.27326 6.70508 9.49488 6.9267 9.49488 7.20008V9.00008C9.49488 9.27346 9.27326 9.49508 8.99988 9.49508C8.7265 9.49508 8.50488 9.27346 8.50488 9.00008V7.20008C8.50488 6.9267 8.7265 6.70508 8.99988 6.70508Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.50488 10.8002C8.50488 10.5268 8.7265 10.3052 8.99988 10.3052H9.00438C9.27776 10.3052 9.49938 10.5268 9.49938 10.8002C9.49938 11.0736 9.27776 11.2952 9.00438 11.2952H8.99988C8.7265 11.2952 8.50488 11.0736 8.50488 10.8002Z" fill="white"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+            <h2 class="font-semibold text-lg text-gray-700">
+              Complete your training          
+            </h2>
+            <p class="text-xs mb-1 text-gray-500" >There are many variations of passages of Lorem Ipsum available</p>
+
+            </div>
+            
+            
+            <div class="text-xs text-gray-600 font-bold flex items-center"> 
+              <span class="transition group-open:rotate-90">
+                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.98828 7.00537L15.9994 12.9943L10.0105 19.0054" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>      
+          </div>
+          
+        </summary>
+        <div class="mt-1 text-neutral-600 group-open:animate-fadeIn" > 
+          <div class="text-xs relative option hover:bg-gray-300">
+            <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+              <a href="#" class="text-blue-600 text-xs font-medium">Take training</a>
+            </div>
+              <div class="show-strip flex items-center py-2 px-6">
+                <span  class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_status("completed")%>  mr-4 text-center font-bold text-base text-green-600"><%=set_checker('completed')%></span>
+                <label class="text-sm text-gray-500 leading-5"> Security awareness training</label>        
+              </div>
+            </div>
+            
+            <div class="text-xs relative option hover:bg-gray-300">
+              <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+                <a href="#" class="text-blue-600 text-xs font-medium">Take training</a>
+              </div>
+              <div class="show-strip flex items-center py-2 px-6">
+                <span class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_status("uncompleted")%> mr-4 text-center font-bold text-green-600"><%=set_checker('uncompleted')%></span>
+                <label class="text-sm text-gray-500 leading-5">Data handling and privacy training</label>
+              </div>
+            </div>
+          
+            
+          
+          </div>
+                
+        </div>
+      </details>
+    </div>
+      
+    
+
+  </div>
+
+

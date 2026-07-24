@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  version: 1
+  publisher: one
+  status: 
+  date_published: 2023-07-29 02:49:21
+
+two:
+  version: 1
+  publisher: two
+  status: 
+  date_published: 2023-07-29 02:49:21

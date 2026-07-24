@@ -1,0 +1,84 @@
+<%= turbo_frame_tag "modal" do%>
+
+  <div class="w-full left-0 top-0 min-h-screen z-40 absolute bg-black/[.60] transition duration-100 ease-linear">
+
+    <div class="max-w-xl h-screen relative px-4 bg-white ml-auto flex flex-col justify-between">
+      <div class="">
+      
+        <div class="flex items-center border-b border-gray-200">
+          <h1 class="font-bold text-xl flex-1  p-5 ">Connect with BambooHR </h1> 
+          <%= link_to "#", data: {controller: "slider", action: "slider#close"}, class:"text-gray-300" do %>
+            <svg class=" h-4 w-4 shrink-0" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M 4.7070312 3.2929688 L 3.2929688 4.7070312 L 10.585938 12 L 3.2929688 19.292969 L 4.7070312 20.707031 L 12 13.414062 L 19.292969 20.707031 L 20.707031 19.292969 L 13.414062 12 L 20.707031 4.7070312 L 19.292969 3.2929688 L 12 10.585938 L 4.7070312 3.2929688 z"></path>
+            </svg>
+          <%end%>
+        </div>
+        <div class="px-4 my-10 mx-5 flex items-center justify-center font-bold text-lg">
+          <span>
+            <%= image_tag("bamboohr.png", :alt => "bambooHR") %>
+          </span>
+
+        </div> 
+        <div>
+          <div class="bg-blue-100 m-auto max-w-md p-3 rounded mb-4">
+            <p class="font-bold max-w-xl m-auto ">What does Osguard have access to:</p>
+            <ul class="  text-gray-600 list-disc text-sm font-semibold rounded px-8 py-4">
+              <li>
+                <p> Osguard will only read information about your organizations.</p>
+              </li>
+              <li>
+                <p> As the world continues to embrace digital</p>
+              </li>
+              <li><p>Osguard will only read information abot lorem ipsum</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr />
+        <div class=" px-5 mt-4 border-gray-400">
+          <div class="m-auto max-w-md ">
+            <p class="font-bold max-w-xl m-auto">As the world continues to embrace digital technologies:</p>
+            <ul class="text-gray-600 list-disc text-sm font-semibold  rounded px-8 py-4">
+              <li>
+                <p> the importance of creating conducive environments for tech</p>
+              </li>
+              <li>
+                <p> As the world continues to embrace digital</p>
+              </li>
+              <li>
+                <p>businesses to thrive cannot be overemphasized</p>
+              </li>
+                
+            </ul>
+          </div>
+        </div>
+      </div>
+
+        
+      <%= form_with scope: :post,  url: "integrations_bamboohr_path", class: "flex justify-between flex-col flex-1" do |form| %>
+        <div class="mt-2">
+          <div class="">
+              <div class="max-w-md m-auto">
+                <span class="text-sm text-gray-600">Enter Bamboo URL</span>
+                <div class="w-full md:mb-0 flex" >
+                  <%= form.label "http://", class: "bg-gray-100 border border-gray-400 flex text-gray-800 border border-black h-10 p-4 items-center border rounded-l-md "  %>
+                  <%= form.text_field :name_url, class:"focus:border-none  appearance-none block w-full  text-gray-700 border border-gray-400 py-2 px-2 mb-3 leading-tight focus:outline-none h-10 rounded-r-md", id:"grid-first-name", placeholder:"Enter url" %>
+                </div>
+              </div>
+          </div>
+        </div>
+            
+        <div class=" h-48 bottom-0 w-full ">
+          <p class="mt-auto text-center rounded text-sm p-3 mb-4 bg-orange-100 text-orange-400">Ensure you have admin access to your organizations Github account.</p>
+
+          <div class="pt-12 pb-3 mt-auto text-center border-t ">
+            <button class="bg-blue-700 py-2 px-14 border text-white rounded text-sm">continue</button>
+            
+          </div>
+        </div>
+        
+          
+      <% end %>
+    </div>
+  </div>
+<%end%>

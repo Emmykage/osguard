@@ -1,0 +1,96 @@
+<%= form_with(model: policy, id: "policy_form", class: "flex-1 flex flex-col justify-between", data: { turbo_frame: "_top" }) do |form| %>
+  <div class="">
+    <div>
+      <% if policy.errors.any? %>
+        <div class="rounded-md bg-red-50 p-4 my-4">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h2 class="text-sm font-medium text-red-800"><%= pluralize(policy.errors.count, "error") %> prohibited this document from being saved:</h2>
+              <ul>
+                <% policy.errors.each do |error| %>
+                  <li>
+                    <h3 class="text-sm font-medium text-red-800"><%= error.full_message %></h3>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+        <div>
+          <h3 class="text-base font-semibold pr-6 px-10 my-4">Details</h3>
+          
+          <div class="mb-6 gap-3 pr-6 px-10">
+            <%= form.label :Policy_Name, class: "block text-sm text-gray-700 font-semibold" %>
+            <%= form.text_field :name, class: "appearance-none block w-full  text-gray-700 border border-gray-300 rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white", id: "grid-first-name" %>
+          </div>
+          
+          <div class="mb-6 dropdown px-10 pr-6 ">
+            <%= form.label :Policy_Owner, class: "block text-sm text-gray-700 font-semibold" %>
+            <%= form.collection_select :owner_id, User.all, :id, :first_name, prompt: "Select author", class: "bg-green-500 appearance-none block w-full  text-gray-700 border border-gray-300 rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white", id: "grid-first-name" %>
+          </div>          
+          
+          <div class="mb-6 dropdown pr-6 px-10">
+            <%= form.label :Review_Frequency, class: "block text-sm text-gray-700 font-semibold" %>
+            <%= form.select :review_period, Policy.review_periods.keys.map { |key| [key.humanize, key] }, selected: @policy.review_period || :quarterly %>
+          </div>
+          
+          <div class="flex gap-x-2 pr-6 px-10">
+            <div class="flex h-5 items-center">
+              <%= form.check_box :acceptance_required, value: true, class: "h-4 w-4 rounded border-gray-300 text-indigo-600 appearance-none checked:bg-gray-900 focus:ring-indigo-600" %>
+            </div>
+            <div class="text-sm leading-6">
+              <%= form.label :acceptance_required, "Requires employee acceptance", class: "ml-2 block text-sm text-gray-500" %>
+            </div>
+          </div>
+
+        </div>
+
+        <%= form.fields_for :documents do |document_fields| %>
+          <div class="w-full boarder border-black" data-controller="policy-uploader">
+            <div class="w-full mb-2 px-10 border-gray-600 pb-4">
+              <h3 class="text-base font-semibold pr-6 mt-10">Policy Source</h3>
+              <p class= "block text-xs font-normal text-gray-600 mb-6"> Choose how to create a new policy </p>
+              <div>
+                <%= document_fields.radio_button :document_type, :text, data: { action: "policy-uploader#toggleUpload" }, class: "appearance-none checked:bg-gray-900 default:ring-2" %><span class="font-normal text-sm text-gray-700 ml-1"> Use our built-in editor to create this policy </span> <br />
+              </div>
+              <div class="mt-3">
+                <%= document_fields.radio_button :document_type, :document, data: { action: "policy-uploader#toggleUpload" }, class: "appearance-none checked:bg-gray-900 default:bg-gray-900" %> <span class="font-normal text-sm text-gray-700 ml-1"> Upload an existing document </span><br />
+              </div>
+            </div>
+
+            <div class="mb-2 px-10 hidden" data-policy-uploader-target="uploadSection" >
+              <div class="mt-2 flex justify-center rounded-lg border border-dashed border-gray-900/25 px-4 py-8" >
+                <div class="text-center">
+                  <svg class="mx-auto h-12 w-12 text-gray-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z" clip-rule="evenodd" />
+                  </svg>
+                  <div class="mt-4 flex flex-col text-sm justify-center leading-6 text-gray-600">                      
+                    <label for="file-upload" class="relative cursor-pointer rounded-md bg-white font-semibold text-indigo-600 focus-within:outline-none focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 hover:text-indigo-500">
+                      <span>Upload a file</span>
+                      <%= document_fields.file_field :file, class:"absolute left-0 opacity-0 top-0 w-full bg-transparent h-full ba text-center text-green-800 text-center", data: {upload_indicator_target: "doc", action: "input->upload-indicator#show" }%>
+                    </label>
+                    <p class="f pl-1">Only pdf & docx supported</p>                     
+                  </div>
+                </div>
+              </div>
+            </div>      
+          </div>
+        <% end %>
+
+    </div>
+  </div>
+
+  <div class="pb-3 px-4">
+    <div class="flex justify-end gap-2">
+      <%= link_to "Cancel", "#",  data: {action: "click->modal#closeModal", turbo_frame: "_top"}, class: " py-2.5 px-6 text-sm font-semibold text-gray-900 my-3  rounded py-2 px-3 hover:bg-gray-200 hover:text-gray-900 transition duration-300 ease" %>
+      <%= form.submit "Create Policy", class: "bg-black text-white text-sm font-semibold my-3 border rounded-md py-2.5 px-4 hover:bg-gray-200 hover:text-gray-900 transition duration-300 ease " %>
+    </div>
+  </div>
+<% end %>

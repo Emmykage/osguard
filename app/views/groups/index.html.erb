@@ -1,0 +1,64 @@
+<div class="items-center justify-between sm:mt-0 gap-2 mt-4 pt-8">
+  <div class="flex items-center justify-end">
+    
+    <div class="flex flex-col mt-4 sm:ml-16 sm:mt-0 sm:flex sm:flex-row gap-2">
+      <%# OPEN SLIDE BUTTON %>
+      <%= link_to new_group_path, data: {turbo_frame: "modal"}, class:"flex items-center rounded-md bg-black py-1.5 px-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" do %>
+        <svg class="mr-2" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="plus-circle 1" clip-path="url(#clip0_354_1622)">
+        <path id="Vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd" d="M9.0001 2.40001C5.35502 2.40001 2.4001 5.35493 2.4001 9.00001C2.4001 12.6451 5.35502 15.6 9.0001 15.6C12.6452 15.6 15.6001 12.6451 15.6001 9.00001C15.6001 5.35493 12.6452 2.40001 9.0001 2.40001ZM0.600098 9.00001C0.600098 4.36081 4.36091 0.600006 9.0001 0.600006C13.6393 0.600006 17.4001 4.36081 17.4001 9.00001C17.4001 13.6392 13.6393 17.4 9.0001 17.4C4.36091 17.4 0.600098 13.6392 0.600098 9.00001Z" fill="white"/>
+        <path id="Vector (Stroke)_2" fill-rule="evenodd" clip-rule="evenodd" d="M9.0001 5.10001C9.49715 5.10001 9.9001 5.50295 9.9001 6.00001V12C9.9001 12.4971 9.49715 12.9 9.0001 12.9C8.50304 12.9 8.1001 12.4971 8.1001 12V6.00001C8.1001 5.50295 8.50304 5.10001 9.0001 5.10001Z" fill="white"/>
+        <path id="Vector (Stroke)_3" fill-rule="evenodd" clip-rule="evenodd" d="M5.1001 9.00001C5.1001 8.50295 5.50304 8.10001 6.0001 8.10001H12.0001C12.4972 8.10001 12.9001 8.50295 12.9001 9.00001C12.9001 9.49706 12.4972 9.90001 12.0001 9.90001H6.0001C5.50304 9.90001 5.1001 9.49706 5.1001 9.00001Z" fill="white"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_354_1622">
+        <rect width="18" height="18" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+        New Group
+
+      <% end %>
+
+    </div>
+  </div>
+
+  <div class="px-4 sm:px-6 lg:px-8">
+  
+    <div class="mt-8 flow-root z-30">
+      <div class="-mx-4 -my-2 sm:-mx-6 lg:-mx-8 z-30">
+        <div class="inline-block min-w-full py-2 align-middle">
+          <table class="min-w-full border rounded-md border-separate border-spacing-0 table-auto bg-white border-gray-200 overflow-hidde z-30">
+            <thead>
+              <tr>
+                <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-500 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8">Group Name</th>
+                <th scope="col" class="sticky top-0  z-10 border-b border-gray-200/50 bg-opacity-75 px-3 py-3.5 pr-3 text-left text-sm font-semibold text-gray-500 backdrop-blur backdrop-filter">Members</th>
+                <th scope="col" class="sticky top-0  z-10 border-b border-gray-200/50 bg-opacity-75 px-3 py-3.5 pr-3 text-left text-sm font-semibold text-gray-500 backdrop-blur backdrop-filter">Owner</th>
+
+
+                <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-opacity-75 py-3.5 pl-3 pr-4 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8">
+                  <span class="sr-only">Edit</span>
+                </th>
+              </tr>
+            </thead>
+                  
+            <tbody>
+            <% if @groups.empty? %>
+              <td colspan="4" class="font-semibold text-gray-900 backdrop-blur backdrop-filter text-center">
+                <br><br><br>
+                You have not created any groups
+              </td>
+            <% else %>
+              <% @groups.each do |group| %>
+                <%= render partial: "group", locals: {group: group, groups: @groups} %>
+              <% end %>
+            <% end %>
+            </tbody>
+            
+
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

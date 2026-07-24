@@ -1,0 +1,29 @@
+<%# ================================================ %>
+<%= render "shared/modal" do%>
+
+<div class="bg-gray-50 px-4 py-6 sm:px-6 border-b">
+   
+    <div class="flex items-start justify-between space-x-3">
+
+        <div class="space-y-1">
+            <h1 class="font-semibold text-2xl flex-1 p-3 border-gray-400">Upload users </h1>         
+        </div>
+        <div class="flex h-7 items-center">
+
+            <%= link_to "#",   data: { action: "click->modal#closeModal"}, class:"relative text-gray-300 hover:text-gray-500" do %>
+                <span class='sr-only'>Close Panel</span>
+                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" x="0px" y="0px" width="24" height="24" viewBox="0 0 24 24">
+                <path d="M 4.7070312 3.2929688 L 3.2929688 4.7070312 L 10.585938 12 L 3.2929688 19.292969 L 4.7070312 20.707031 L 12 13.414062 L 19.292969 20.707031 L 20.707031 19.292969 L 13.414062 12 L 20.707031 4.7070312 L 19.292969 3.2929688 L 12 10.585938 L 4.7070312 3.2929688 z"></path>
+                </svg>
+            <%end%>
+            </div>
+        </div>
+
+    </div>
+    
+    <%= render "users/upload_form"%>
+
+        
+
+
+<%end%>

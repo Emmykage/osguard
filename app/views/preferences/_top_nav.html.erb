@@ -1,0 +1,9 @@
+<div class="pb-0 mb-3 ">
+   <ul class="flex py-0 items-center gap-0 mb-0 relative border-b border-gray-300/50 font-medium text-gray-500 text-base">
+      <li class="pr-8 py-4 my-0  relative"><%= link_to "Organization", preferences_path, :class => current_top_nav?(preferences_path) %></li>
+      <li class="pr-8 py-4 my-0 relative text-gray-600">
+       <%= link_to "Users & Permissions relative", user_permissions_preferences_path, :class => current_top_nav?(user_permissions_preferences_path) %>  
+      </li>
+      <li class="pr-8  py-4 my-0 relative"> <%= link_to "Notifications", notifications_preferences_path, :class => current_top_nav?(notifications_preferences_path) %>  </li>
+    </ul>
+</div>

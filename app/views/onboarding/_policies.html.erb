@@ -1,0 +1,34 @@
+  <div class="p-6 pb-1 shadow-md shadow-gray-100 border-gray-100 border-2 my-5  bg-white rounded-lg">
+    <div class="flex justify-between">
+      <h2 class="font-semibold text-lg text-gray-700">
+        Create or upload policies
+      </h2>
+      <div class="text-gray-500 font-medium text-xs"><span><%= @policies.where(status: 'active').count%> of 4 complete </span><i class="fa-solid fa-chevron-up"></i></div>
+    </div>
+   
+    <p class="text-sm mb-1 text-gray-500">Upload policies and documents to improve your organizations. </p>
+
+      <div class="mt-1 text-neutral-600 group-open:animate-fadeIn" >
+        <% @policies.each do |policy| %>
+        <div class="text-xs relative option hover:bg-gray-300">
+          <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+            <a href="#" class="text-blue-600 text-xs font-medium">set company name</a>
+          </div>
+          <div class="show-strip flex items-center py-2 px-6">
+            <span class="flex justify-center items-center  w-5 h-5 mr-2 text-center font-bold text-base ">
+              <% if policy.active? %>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 12L10.5 15L16.5 9M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="green" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              <%else%>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="gray" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              <%end%>
+            </span>
+            <label class="text-sm text-gray-500 leading-5"> Add <%= policy.name %></label>        
+          </div> 
+        </div>
+        <% end %>     
+      </div>
+  </div>

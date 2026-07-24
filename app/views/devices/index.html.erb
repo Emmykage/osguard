@@ -1,0 +1,55 @@
+<div class="flex items-center justify-end">
+  
+  <div class="flex flex-col mt-4 sm:ml-16 sm:flex sm:flex-row gap-2">
+    <%# OPEN SLIDE BUTTON %>
+    <%= link_to new_device_path, data: {turbo_frame: "modal"}, class:"flex items-center rounded-md bg-black py-1.5 px-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-gray-500 hover:border-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" do %>
+    
+      <svg class="mr-2" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_1717_834)">
+      <path d="M6 9L9 12M9 12L12 9M9 12V6M16.5 9C16.5 13.1421 13.1421 16.5 9 16.5C4.85786 16.5 1.5 13.1421 1.5 9C1.5 4.85786 4.85786 1.5 9 1.5C13.1421 1.5 16.5 4.85786 16.5 9Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <defs>
+      <clipPath id="clip0_1717_834">
+      <rect width="18" height="18" fill="white"/>
+      </clipPath>
+      </defs>
+      </svg>
+
+      Export
+
+    <% end %>
+   
+  </div>
+</div>
+
+<div class="px-4 sm:px-6 lg:px-8 hover:border-gray-900">
+ 
+  <div class="mt-8 flow-root">
+    <div class="-mx-4 -my-2 sm:-mx-6 lg:-mx-8">
+      <div class="inline-block min-w-full py-2 align-middle">
+        <table class="min-w-full bg-white border border-gray-200 rounded-md border-separate border-spacing-0 table-auto overflow-hidden">
+          <thead>
+            <tr>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8">Owner</th>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter ">OS version</th>
+              <th scope="col" class="sticky top-0  z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 pr-3 text-center text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter">Strong Password</th>
+              <th scope="col" class="sticky top-0 z-10 hidden border-b border-gray-200/50 bg-white bg-opacity-75 px-6 py-3.5  text-center text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter sm:table-cell">Antivirus</th>
+              <th scope="col" class="sticky top-0 z-10 hidden border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-center text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter sm:table-cell">Disc Encryption</th>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-center text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter">Screenlock</th>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter"> Last checked </th>
+              <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-600 backdrop-blur backdrop-filter"> </th>
+            </tr>
+          </thead>
+                
+          <tbody>
+          
+              <%= render "device" %>
+ 
+          </tbody>
+          
+
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

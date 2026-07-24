@@ -1,0 +1,37 @@
+<%= turbo_frame_tag "user_options" do %>
+<div>
+      <h3 class="text-base text-gray-600 font-semibold my-3">Device Name</h3>
+      <div class="flex items-center text-xs gap-3 text-gray-500 font-medium" >
+        <span class="flex items-center gap-2">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4.20625 11.7149L0 10.8757V6.99302L4.20622 7.0638L4.20625 11.7149ZM12 6.07608L5.16869 6.193V1.36432L12 -3.33786e-05V6.07608ZM4.20625 6.2075L2.93361e-05 6.27893V2.3969L4.20625 1.55704V6.2075ZM12 13.2708L5.16869 11.9077V7.07898L12 7.19526V13.2708Z" fill="#010002"/>
+          </svg>
+           <span>
+            Windows 11
+          </span>
+        </span>
+        |
+        <span>
+          af4d33 1yf141a1e 828g3rt
+        </span>
+      </div>
+      <div class="my-4">
+        <ul>
+          <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+            <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-green-600 font-bold text-green-600 w-4 h-4">&#10003;</span><span class="font-medium text-sm text-gray-500">MFA Configured</span>
+          </li>
+        
+           <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+            <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-red-500 font-bold text-red-500 w-4 h-4 ">&#x2715;</span><span class="font-medium text-sm text-gray-500">Screen Lock Configured</span>
+          </li>
+           <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+            <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-red-500 font-bold text-red-500 w-4 h-4">&#x2715;</span><span class="font-medium text-sm text-gray-500">Disk Encrypted</span>
+          </li>
+           <li class="flex items-center border-b border-gray-300/50 py-3 gap-3">
+            <span class="p-0 inline-flex justify-center items-center rounded-full  text-xxs border-2 border-red-500 font-bold text-red-500 w-4 h-4">&#x2715;</span><span class="font-medium text-sm text-gray-500">Antivirus Installed</span>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  <%end%>

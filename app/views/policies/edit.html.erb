@@ -1,0 +1,70 @@
+<div class="max-w-7xl px-0 pb-2 sm:px-0  xl:grid ">
+    <div class="xl:border-gray-200">
+          <div class="flex flex-row py-6 pr-2">
+              <div class="basis-2/3 px-2">            
+                  <h3 class="font-semibold text-2xl mr-2"><%= @policy.name.capitalize %> </h3>                       
+              </div>
+
+              <div class="flex justify-end basis-1/3" >
+                  <button form="policy_form", class="bg-btn-blue py-2 px-2.5 rounded-md text-sm font-medium text-white" >
+                      Save Policy
+                  </button>
+              </div>  
+          </div>
+    </div>
+</div>
+
+  <%= form_with(model: @policy, url: policy_path(@policy), method: :patch, id: 'policy_form', local: true) do |form| %>
+    <div class="max-w-7xl px-2 xl:grid xl:max-w-7xl xl:grid-cols-3 ">
+    
+      <div class="col-span-2 border-gray-200">
+          <div class="md:flex md:items-center md:justify-between xl:border-b xl:pb-0 p-0 ">                         
+              <div class="relative  rounded-l border border-custon-lighter w-full h-full max-h-screen overflow-hidden">
+                  <div class="left-0 top-0 w-full h-full max-h-772 overflow-auto bg-white">
+                      <% if @policy.documents.first.file.attached? %>
+                          <embed src="<%= url_for(@policy.documents.first.file) %>" type="application/pdf" width="100%" height="700" zoom="65">
+                      <% else %>
+                          <%= render partial: "document_form", locals: { form: form } %>
+                      <% end %>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class=" overflow-hidden xl:block  sm:rounded-lg max-w-sm col-span-1 pl-3">    
+          <div class="bg-white shadow">
+              <div class="px-4 py-4 sm:px-6">
+                  <h3 class="text-base font-semibold leading-7 text-gray-900">Policy Details</h3>
+              </div>
+
+              <div class="border-t border-gray-100">
+                  <dl class="divide-y divide-gray-100/5">
+
+                      <div class="px-4 py-2 mt-3 sm:px-6">
+                          <dt class="text-sm text-gray-700 font-semibold mb-2"> Policy Owner </dt>
+                          <dd class="mt-1 text-sm dropdown leading-6 text-gray-600 sm:mt-0">
+                          <%= form.collection_select :owner_id, User.all, :id, :first_name, prompt: "Select author", class: "bg-green-500 appearance-none block w-full  text-gray-700 border border-gray-300 rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white", id: "grid-first-name" %>
+                          </dd>
+                      </div>
+                      <div class="px-4 py-2 sm:px-6">
+                          <dt class="text-sm text-gray-700 font-semibold mb-2">Review cycle</dt>
+                          <dd class="mt-1 text-sm dropdown leading-6 text-gray-600 sm:mt-0">
+                            <%= form.select :review_period, Policy.review_periods.keys.map { |key| [key.humanize, key] }, selected: @policy.review_period || :quarterly %>
+                          </dd>
+                      </div>
+                      <div class="px-4 py-2 sm:grid sm:grid-cols-8 sm:gap-1 sm:px-6">
+                          <dd class="mt-1 text-sm dropdown text-gray-600  sm:col-span-1 sm:mt-0">
+                            <%= form.check_box :acceptance_required, value: true, class: "h-4 w-4 rounded border-gray-300 text-indigo-600 appearance-none checked:bg-gray-900 focus:ring-indigo-600" %>
+                          </dd>                      
+                          <dt class="text-sm text-gray-700 sm:col-span-7 font-semibold mb-2">
+                            <%= form.label :acceptance_required, "Requires employee acceptance", class:"" %>
+                          </dt>
+                      </div>
+                  </dl> 
+
+              </div>    
+          </div>
+      </div>
+    
+    </div>
+  <% end %>

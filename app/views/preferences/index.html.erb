@@ -1,0 +1,7 @@
+<div>
+  <%= render "top_nav"%>
+  <div class="flex items-center justify-between p-0">
+    <p class="text-gray-500 text-xs font-normal py-1.5">You can manage admin users access from this page. Manage other employees permissions from the <%=link_to "peoples page", users_path, class:"text-osguard-blue font-bold hover:underline"%></p>
+  </div>
+    <%= render "form", preference: @preference %>
+</div>

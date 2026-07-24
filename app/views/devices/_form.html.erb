@@ -1,0 +1,50 @@
+<%= form_with(model: device, id:"device_form", class: "flex-1 flex flex-col justify-between", data: {turbo_frame: "_top"}) do |form| %>
+<div>
+  <% if device.errors.any? %>
+    <div class="rounded-md bg-red-50 p-4 my-4">
+      <div class="flex">
+
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h2 class="text-sm font-medium text-red-800"><%= pluralize(user.errors.count, "error") %> prohibited this device from being saved:</h2>
+
+          <ul>
+            <% device.errors.each do |error| %>
+              <li><h3 class="text-sm font-medium text-red-800"><%= error.full_message %></h3></li>
+            <% end %>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  <% end %>
+
+  <div class="mb-5">
+    <%= form.label :first_name %>
+    <%= form.text_field :first_name, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :Last_name %>
+    <%= form.text_field :last_name, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :email %>
+    <%= form.text_field :email, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+ 
+</div>
+<div class="pb-3">
+  <hr/>
+  <div class="flex justify-end gap-2">
+    <%= link_to "Cancel", "#",  data: {controller: "slider", action: "slider#close"}, class:"bg-gray-200 py-2.5 px-6 text-sm font-semibold text-gray-900 my-3 border rounded py-2 px-3 hover:bg-gray-200 hover:text-gray-900 transition duration-300 ease" %>
+    <%= form.submit "Save", class:"bg-btn-blue text-white text-sm font-semibold my-3 border rounded-md py-2.5 px-6 hover:bg-gray-200 hover:text-gray-900 transition duration-300 ease	"%>
+  </div>
+</div>
+<% end %>

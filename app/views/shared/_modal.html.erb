@@ -1,0 +1,11 @@
+<%= turbo_frame_tag "modal" do %>
+    <div data-controller= "modal">
+        <dialog data-modal-target="modal" style= "max-width: 100vw" class="w-screen overflow-auto p-0 left-0 top-0 min-h-screen z-50 fixed bg-black/[.60] open:animate-fade-in ">
+            <div class="max-w-md h-screen opacity-100 bg-white ml-auto px-1 flex flex-col h-full overflow-auto">
+
+                <%= yield %>
+               
+            </div>
+        </dialog>
+    </div>
+<%end%>

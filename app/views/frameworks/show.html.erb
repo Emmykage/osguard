@@ -1,0 +1,312 @@
+
+<div  data-controller="slider" class="w-full left-0 top-0 min-h-screen z-50 fixed bg-black/[.60] transition duration-100 ease-linear">
+
+    <div class="max-w-2xl h-screen opacity-100 bg-white ml-auto px-6 flex flex-col overflow-auto">
+        <div class="items-center pt-4 text-gray-500">
+            <p class="flex items-center text-sm font-medium"> Framework 
+                <span> 
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.75 13.5L11.25 9L6.75 4.5" stroke="#828282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>  NDPR
+            </p>
+            <div class="flex justify-between items-center">
+                <h2 class="font-semibold text-xl flex-1 border-b py-2 border-gray-300 text-black">Governing Principles of Data Processing</h2> 
+                <%= link_to "#",   data: { controller: "slider", action: "slider#close"}, class:"text-gray-300" do %>
+                    <svg class=" h-4 w-4 shrink-0" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" x="0px" y="0px" width="8" height="8" viewBox="0 0 24 24">
+                    <path d="M 4.7070312 3.2929688 L 3.2929688 4.7070312 L 10.585938 12 L 3.2929688 19.292969 L 4.7070312 20.707031 L 12 13.414062 L 19.292969 20.707031 L 20.707031 19.292969 L 13.414062 12 L 20.707031 4.7070312 L 19.292969 3.2929688 L 12 10.585938 L 4.7070312 3.2929688 z"></path>
+                    </svg>
+                <%end%>
+            </div>
+        </div>
+        <div class=" my-5  flex-col" data-controller="see-more">
+            <h3 class="font-semibold text-sm"> Description </h3>
+            <p class="transition ease-in duration-500 text-xs h-36 text-gray-600 overflow-hidden font-normal py-3 px-1" data-see-more-target="textBody">
+                Without prejudice to the principles set out in this Regulation, processing shall be lawful if
+                at least one of the following applies: <br/><br/>
+
+                a) the Data Subject has given consent to the processing of his or her Personal Data for one or more specific purposes;<br/> <br/>
+                b) processing is necessary for the performance of a contract to which the Data Subject is party or in order to take steps at the request of the Data Subject prior to entering into a contract;<br/> <br/>
+                c) processing is necessary for compliance with a legal obligation to which the Controller is subject;<br/> <br/>
+                d) processing is necessary in order to protect the vital interests of the Data Subject or of another natural person, and<br/> <br/>
+                e) processing is necessary for the performance of a task carried out in the public interest or in exercise of official public mandate vested in thecontroller; 
+
+            </p>
+            <p class="mt-4 text-center  text-osguard-blue text-xs font-normal"> 
+            
+                <span class="cursor-pointer flex items-center justify-center" data-action= "click->see-more#toggleText">
+
+                    <svg class="transition ease-in duration-200" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#1959A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>    See More </span>
+            </p>
+
+        </div>  
+  
+        <div >
+            <div class="overflow-hidden relative" data-controller="framework-nav-option"> 
+                <ul class="border-b border-gray-300 flex gap-3 text-gray-500">
+                    <li class="relative py-4 cursor-pointer  text-sky-800 after:absolute after:h-slim after:w-full after:left-0 after:bottom-0 after:bg-gray-900" data-action="click->framework-nav-option#slideright" data-framework-nav-option-target="control"><a class="h-full text-sm font-semibold " > Controls (5) </a></li>
+                    <li class="relative py-4 cursor-pointer"  data-action="click->framework-nav-option#slideleft" data-framework-nav-option-target="test"><a class="font-semibold text-sm"> Tests </a></li>
+
+                </ul>
+                <div class="grid grid-cols-2 relative w-2xfull" data-framework-nav-option-target="view"> 
+                    <div>
+                        <ul>
+                            <li class="border-b border-gray-300"> 
+                                <details class="group">
+                                    <summary class="flex-col justify-between cursor-pointer list-none">
+
+                                        <div class="flex justify-center py-4 items-center ">
+                                            <span class="flex-1 font-medium text-gray-800 text-xs ">Governing Principles of Data Processing.</span> 
+                                            <div class="flex items-center gap-3">
+                                                <span class="bg-osguard-orange px-3 text-3xs p-1 rounded-md text-black font-semibold">4 of 9 tests passing </span> 
+                                                <span class="transition group-open:rotate-180">
+                                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#1959A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span> 
+                                            </div>
+                                        </div>
+                                    </summary>
+
+                                    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn">
+                                        <ul>
+                                            <li class="px-6 flex items-center justify-between py-2.5 border-b ">
+                                                <p class="flex items-center gap-3"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="8" cy="8" r="8" fill="#219653"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2903 5.43222C11.5034 5.64523 11.5034 5.9906 11.2903 6.20361L7.29035 10.2036C7.07733 10.4166 6.73197 10.4166 6.51896 10.2036L4.70078 8.38543C4.48776 8.17241 4.48776 7.82705 4.70078 7.61404C4.91379 7.40103 5.25915 7.40103 5.47216 7.61404L6.90465 9.04653L10.519 5.43222C10.732 5.21921 11.0773 5.21921 11.2903 5.43222Z" fill="white"/>
+                                                    </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> MFA Configured for staff devices</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between border-b py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Screen Lock Configured on every machine</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Disk Encrypted</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                </details>
+                            </li>
+                            <li class="border-b border-gray-300"> 
+                                <details class="group">
+                                    <summary class="flex-col justify-between cursor-pointer list-none">
+
+                                        <div class="flex justify-center py-4 items-center ">
+                                            <span class="flex-1 font-medium text-gray-800 text-xs ">Data subject rights policy created.</span> 
+                                            <div class="flex items-center gap-3">
+                                                <span class="bg-osguard-green px-3 text-3xs p-1 rounded-md text-black font-semibold">1 of 1 tests passing </span> 
+                                                <span class="transition group-open:rotate-180">
+                                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#1959A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span> 
+                                            </div>
+                                        </div>
+                                    </summary>
+
+                                    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn">
+                                        <ul>
+                                            <li class="px-6 flex items-center justify-between py-2.5 border-b ">
+                                                <p class="flex items-center gap-3"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="8" cy="8" r="8" fill="#219653"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2903 5.43222C11.5034 5.64523 11.5034 5.9906 11.2903 6.20361L7.29035 10.2036C7.07733 10.4166 6.73197 10.4166 6.51896 10.2036L4.70078 8.38543C4.48776 8.17241 4.48776 7.82705 4.70078 7.61404C4.91379 7.40103 5.25915 7.40103 5.47216 7.61404L6.90465 9.04653L10.519 5.43222C10.732 5.21921 11.0773 5.21921 11.2903 5.43222Z" fill="white"/>
+                                                    </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> MFA Configured for staff devices</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between border-b py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Screen Lock Configured on every machine</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Disk Encrypted</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                </details>
+                            </li>
+
+                            <li class="border-b border-gray-300"> 
+                                <details class="group">
+                                    <summary class="flex-col justify-between cursor-pointer list-none">
+
+                                        <div class="flex justify-center py-4 items-center ">
+                                            <span class="flex-1 font-medium text-gray-800 text-xs ">Accepting the terms of service</span> 
+                                            <div class="flex items-center gap-3">
+                                                <span class="bg-osguard-orange px-3 text-3xs p-1 rounded-md text-black font-semibold">4 of 9 tests passing </span> 
+                                                <span class="transition group-open:rotate-180">
+                                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#1959A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span> 
+                                            </div>
+                                        </div>
+                                    </summary>
+
+                                    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn">
+                                        <ul>
+                                            <li class="px-6 flex items-center justify-between py-2.5 border-b ">
+                                                <p class="flex items-center gap-3"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="8" cy="8" r="8" fill="#219653"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2903 5.43222C11.5034 5.64523 11.5034 5.9906 11.2903 6.20361L7.29035 10.2036C7.07733 10.4166 6.73197 10.4166 6.51896 10.2036L4.70078 8.38543C4.48776 8.17241 4.48776 7.82705 4.70078 7.61404C4.91379 7.40103 5.25915 7.40103 5.47216 7.61404L6.90465 9.04653L10.519 5.43222C10.732 5.21921 11.0773 5.21921 11.2903 5.43222Z" fill="white"/>
+                                                    </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> MFA Configured for staff devices</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between border-b py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Screen Lock Configured on every machine</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Disk Encrypted</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                </details>
+                            </li>
+
+                            <li class="border-b border-gray-300"> 
+                                <details class="group">
+                                    <summary class="flex-col justify-between cursor-pointer list-none">
+
+                                        <div class="flex justify-center py-4 items-center ">
+                                            <span class="flex-1 font-medium text-gray-800 text-xs ">Governing Principles of Data Processing.</span> 
+                                            <div class="flex items-center gap-3">
+                                                <span class="bg-osguard-orange px-3 text-3xs p-1 rounded-md text-black font-semibold">4 of 9 tests passing </span> 
+                                                <span class="transition group-open:rotate-180">
+                                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="#1959A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span> 
+                                            </div>
+                                        </div>
+                                    </summary>
+
+                                    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn">
+                                        <ul>
+                                            <li class="px-6 flex items-center justify-between py-2.5 border-b ">
+                                                <p class="flex items-center gap-3"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="8" cy="8" r="8" fill="#219653"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2903 5.43222C11.5034 5.64523 11.5034 5.9906 11.2903 6.20361L7.29035 10.2036C7.07733 10.4166 6.73197 10.4166 6.51896 10.2036L4.70078 8.38543C4.48776 8.17241 4.48776 7.82705 4.70078 7.61404C4.91379 7.40103 5.25915 7.40103 5.47216 7.61404L6.90465 9.04653L10.519 5.43222C10.732 5.21921 11.0773 5.21921 11.2903 5.43222Z" fill="white"/>
+                                                    </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> MFA Configured for staff devices</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between border-b py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Screen Lock Configured on every machine</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                            
+                                            <li class="px-6 flex items-center justify-between py-3">
+                                                <p class="flex items-center gap-3">
+                                                    <span>
+                                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M8.00049 6.00015V8.66682M8.00049 11.3335H8.00715M7.07737 2.59464L1.59411 12.0657C1.28997 12.591 1.1379 12.8537 1.16038 13.0693C1.17998 13.2573 1.2785 13.4282 1.4314 13.5394C1.60671 13.6668 1.91022 13.6668 2.51723 13.6668H13.4837C14.0908 13.6668 14.3943 13.6668 14.5696 13.5394C14.7225 13.4282 14.821 13.2573 14.8406 13.0693C14.8631 12.8537 14.711 12.591 14.4069 12.0657L8.92361 2.59463C8.62056 2.07119 8.46904 1.80947 8.27135 1.72157C8.09892 1.64489 7.90206 1.64489 7.72962 1.72157C7.53194 1.80947 7.38041 2.07119 7.07737 2.59464Z" stroke="#E35A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+
+                                                    </span>
+                                                    <span class="font-medium text-gray-500 text-xs"> Disk Encrypted</span> 
+                                                </p>
+                                                <span class="text-osguard-blue text-xs font-normal"> View </span>
+                                            </li>
+                                        </ul>
+
+                                    </div>
+                                </details>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                    <div>
+                        <h1>Pending</h2>
+
+                    </div>
+
+                </div>
+
+                
+            </div>
+        </div>
+
+    </div>
+
+</div>
+

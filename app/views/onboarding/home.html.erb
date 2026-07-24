@@ -1,0 +1,77 @@
+<div class="p-20" data-controller="dropdown">
+  <h2 class="font-medium text-xl ">Welcome to Osguard</h2>
+  <p class="text-sm text-gray-500">Setup your organization to enable continuous monitoring of compliance and security controls. </p>
+
+  <%= render partial: 'company_setup' %>
+  
+  <%= render partial: 'policies' %>
+  
+  <div class="p-6 px-0 shadow-md shadow-gray-100 border-gray-100 border-2 my-5 rounded-lg bg-white" >
+    <details class="group">
+      <summary class="flex flex-col justify-between cursor-pointer list-none">
+        <div class="flex justify-between px-6 items-center font-medium cursor-pointer list-none w-full">
+  
+          <h2 class="font-semibold text-lg text-gray-700">
+            Connect your systems
+          </h2>
+          <div class="text-xs text-gray-600 font-bold flex items-center"> 
+            <span class="text-gray-500 font-medium text-xs">1 of 4 complete </span>
+            <span class="transition group-open:rotate-180">
+              <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path>
+              </svg>
+            </span>
+          </div>      
+        </div>
+        <p class="text-sm mb-1 text-gray-500 px-6" >There are many variations of passages of Lorem Ipsum available</p>
+
+      </summary>
+    <div class="mt-1 text-neutral-600 group-open:animate-fadeIn" > 
+      <div class="text-xs relative option hover:bg-gray-300">
+        <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+        <a href="#" class="text-blue-600 text-xs font-medium">connect to workspace</a>
+        </div>
+          <div class="show-strip flex items-center py-2 px-6">
+            <span  class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_status("completed")%>  mr-4 text-center font-bold text-base text-green-600"><%=set_checker('completed')%></span>
+            <label class="text-sm text-gray-500 leading-5"> Connect to workspace provider</label>        
+          </div>
+        </div>
+        
+        <div class="text-xs relative option hover:bg-gray-300">
+          <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+            <a href="#" class="text-blue-600 text-xs font-medium">connect to HR</a>
+          </div>
+          <div class="show-strip flex items-center py-2 px-6">
+            <span class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_status("uncompleted")%> mr-4 text-center font-bold text-green-600"><%=set_checker('uncompleted')%></span>
+            <label class="text-sm text-gray-500 leading-5"> Connect to HR system</label>
+          </div>
+        </div>
+        <div class="text-xs relative option hover:bg-gray-300">
+          <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+            <a href="#" class="text-blue-600 text-xs font-medium">connect to cloud provider</a>
+          </div>
+          <div class="show-strip flex items-center py-2 px-6">
+            <span class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_status("uncompleted")%> mr-4 text-center font-bold text-green-600"><%=set_checker('uncompleted')%></span>
+            <label class="text-sm text-gray-500 leading-5"> Connect to Cloud provider</label>
+          </div>
+        </div>
+        <div class="text-xs relative option hover:bg-gray-300">
+          <div class="hide-strip absolute top-0 left-0 w-full bottom-0 hidden items-center justify-end py-3 px-6 pr-12">
+          <a href="#" class="text-blue-600 text-xs font-medium">connect to cloud provider</a>
+          </div>
+          <div class="show-strip flex items-center py-2 px-6">
+            <span class="rounded-full flex justify-center items-center border-2 w-5 h-5 <%= set_completed_status("uncompleted")%> mr-4 text-center font-bold text-green-600"><%=set_checker('uncompleted')%></span>
+            <label class="text-sm text-gray-500 leading-5"> Connect to Cloud provider</label>
+          </div>
+        </div>
+      
+      </div>
+    </details>
+  </div>
+  
+  
+  
+
+  
+  
+
+</div>

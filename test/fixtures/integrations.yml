@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  provider_id: one
+  token: MyString
+  api_key: MyString
+  is_active: false
+  config: 
+  connected_at: 2023-09-28 02:20:24
+  last_refreshed_at: 2023-09-28 02:20:24
+
+two:
+  provider_id: two
+  token: MyString
+  api_key: MyString
+  is_active: false
+  config: 
+  connected_at: 2023-09-28 02:20:24
+  last_refreshed_at: 2023-09-28 02:20:24

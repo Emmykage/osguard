@@ -1,0 +1,120 @@
+  
+  <div class="flex items-center justify-between sm:mt-0 sm:flex sm:flex-row gap-2 mt-4 pt-8">
+    <%# OPEN SLIDE BUTTON %>
+    <div class="justify-start">
+      <!-- Search input field -->
+      <%= search_form_for @query, url: users_path, method: :get, html: { class: "relative" }, data:{turbo_frame: :results} do |f| %>
+        <div class="relative">
+
+          <%= f.search_field :first_name_or_last_name_or_email_cont, placeholder: "Search...",
+           class: "block w-full rounded-md border-0 pl-10 py-2 pr-12 text-gray-900 
+           shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2
+            focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6",
+            oninput: 'this.form.requestSubmit();' %>
+
+          <div class="absolute inset-y-0 left-0 flex py-3.5 pl-3">
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.5-5.5M10 14a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>
+            </svg>
+          </div>
+          <div class="absolute inset-y-0 right-0 flex py-1.5 pr-1.5">
+            <kbd class="inline-flex items-center rounded border border-gray-200 px-1 font-sans text-xs text-gray-400">⌘K</kbd>
+          </div>
+        </div>
+        <%= f.submit "Search", class: "hidden" %>
+      <% end %>
+    </div>
+
+    <div class="flex flex-row justify-end" >
+      <%= link_to new_user_path, data: {turbo_frame: :modal}, class:"flex items-center rounded-md bg-black py-1 px-2 mx-1 text-center text-sm font-medium text-white shadow-sm hover:bg-gray-900 hover:border-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" do %>
+        <svg class="mr-2" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="plus-circle 1" clip-path="url(#clip0_354_1622)">
+        <path id="Vector (Stroke)" fill-rule="evenodd" clip-rule="evenodd" d="M9.0001 2.40001C5.35502 2.40001 2.4001 5.35493 2.4001 9.00001C2.4001 12.6451 5.35502 15.6 9.0001 15.6C12.6452 15.6 15.6001 12.6451 15.6001 9.00001C15.6001 5.35493 12.6452 2.40001 9.0001 2.40001ZM0.600098 9.00001C0.600098 4.36081 4.36091 0.600006 9.0001 0.600006C13.6393 0.600006 17.4001 4.36081 17.4001 9.00001C17.4001 13.6392 13.6393 17.4 9.0001 17.4C4.36091 17.4 0.600098 13.6392 0.600098 9.00001Z" fill="white"/>
+        <path id="Vector (Stroke)_2" fill-rule="evenodd" clip-rule="evenodd" d="M9.0001 5.10001C9.49715 5.10001 9.9001 5.50295 9.9001 6.00001V12C9.9001 12.4971 9.49715 12.9 9.0001 12.9C8.50304 12.9 8.1001 12.4971 8.1001 12V6.00001C8.1001 5.50295 8.50304 5.10001 9.0001 5.10001Z" fill="white"/>
+        <path id="Vector (Stroke)_3" fill-rule="evenodd" clip-rule="evenodd" d="M5.1001 9.00001C5.1001 8.50295 5.50304 8.10001 6.0001 8.10001H12.0001C12.4972 8.10001 12.9001 8.50295 12.9001 9.00001C12.9001 9.49706 12.4972 9.90001 12.0001 9.90001H6.0001C5.50304 9.90001 5.1001 9.49706 5.1001 9.00001Z" fill="white"/>
+        </g>
+        <defs><clipPath id="clip0_354_1622"><rect width="18" height="18" fill="white"/></clipPath></defs>
+        </svg>
+        Add user
+      <% end %>
+
+      <%= link_to upload_path, data: {turbo_frame: :modal}, class:"flex items-center border py-1 px-2 mx-1 rounded-md text-sm font-medium bg-white hover:bg-gray-900 hover:text-white" do %>
+     
+         <svg class="mr-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path stroke="currentColor"  d="M20 21C20 19.6044 20 18.9067 19.8278 18.3389C19.44 17.0605 18.4395 16.06 17.1611 15.6722C16.5933 15.5 15.8956 15.5 14.5 15.5H9.5C8.10444 15.5 7.40665 15.5 6.83886 15.6722C5.56045 16.06 4.56004 17.0605 4.17224 18.3389C4 18.9067 4 19.6044 4 21M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Upload users
+      <%end%>
+
+      <%= link_to "#", class:"flex items-center border py-1 px-2 mx-1 rounded-md text-sm font-medium bg-white hover:bg-gray-900 hover:text-white " do %>
+        <svg class="mr-2 " width="24" height="16" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+        <path stroke="currentColor" d="M11.75 3.844C13.341 5.00315 14.375 6.8808 14.375 8.99995C14.375 12.5208 11.5208 15.375 8 15.375H7.625M4.25 14.1559C2.659 12.9968 1.625 11.1191 1.625 8.99995C1.625 5.47914 4.47918 2.62495 8 2.62495H8.375M8.75 16.8L7.25 15.3L8.75 13.8M7.25 4.19995L8.75 2.69995L7.25 1.19995" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Sync from workspace
+      <%end%>
+
+       <span class="relative flex items-center text-gray-600 rounded-md py-1.5 px-2.5 mx-1 text-center text-sm font-semibold  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+       
+
+        <details  id="setting-dropdown" class="dropdown w-full" data-controller="group-dropdown">
+          <summary class="m-1 btn flex  hover:text-indigo-600" data-action="click->group_dropdown#toggle">
+
+            <svg width="18" height="24" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </summary>
+          <ul class=" absolute rounded bg-white right-0 menu dropdown-content z-40 bg-base-100 rounded-box w-52" data-dropdown-target="content">
+            <li class="border-b hover:bg-gray-100 py-2">
+              <%= link_to "Manage Group", groups_path, class: "text-gray-600 hover:text-indigo-600 hover:bg-gray-100 p-2  rounded text-sm font-semibold" %>
+            </li>
+            
+          </ul>
+        </details>
+
+    </span>
+    </div>  
+
+  </div>
+
+<%= turbo_frame_tag :results do %>
+  <div class="px-4 sm:px-6 lg:px-8 hover:border-gray-900">
+    <div class="mt-4 flow-root">
+      <div class="-mx-4 -my-2 sm:-mx-6 lg:-mx-8">
+        <div class="inline-block min-w-full py-2 align-middle">
+          <table class="min-w-full bg-white border border-gray-200 rounded-md border-separate border-spacing-0 table-auto overflow-hidden">
+            <thead>
+              <tr>
+                <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-xs font-semibold text-gray-900 font-bold backdrop-blur backdrop-filter sm:pl-6 lg:pl-8">Name</th>
+                <th scope="col" class="sticky top-0  z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 pr-3 text-left text-xs font-semibold text-gray-900 backdrop-blur backdrop-filter">Group</th>
+                <th scope="col" class="sticky top-0 z-10 hidden border-b border-gray-200/50 bg-white bg-opacity-75 px-6 py-3.5  text-left text-xs font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell">Status</th>
+                <th scope="col" class="sticky top-0 z-10 hidden border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-left text-xs font-semibold text-gray-900 backdrop-blur backdrop-filter lg:table-cell">Start Date</th>
+                <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 px-3 py-3.5 text-left text-xs font-semibold text-gray-900 backdrop-blur backdrop-filter">Task Status</th>
+                <th scope="col" class="sticky top-0 z-10 border-b border-gray-200/50 bg-white bg-opacity-75 py-3.5 pl-3 pr-4 backdrop-blur backdrop-filter sm:pr-6 lg:pr-8">
+                  <span class="sr-only">Edit</span>
+                </th>
+              </tr>
+            </thead>
+                  
+            <tbody>
+              <% if @users.empty? %>
+                <td colspan="5" rowspan="10" class="font-semibold text-gray-900 backdrop-blur backdrop-filter text-center">
+                <%= render partial: 'users/empty_state' %>
+                </td>
+              <% else %>
+                <% @users.each do |user| %>
+                  <%= render user %>
+                <% end %>
+              <% end %>
+            </tbody>     
+          </table>
+        </div>     
+      </div>
+    </div>
+  </div>
+  <div class="flex items-center justify-end border-t border-gray-100 px-2 py-3 sm:px-6">
+    <div class="isolate inline-flex -space-x-px rounded-md shadow-sm">
+      <%== pagy_nav(@pagy) %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,96 @@
+<%= form_with( model: user, data: { turbo_frame: "_top"}, class: "flex flex-col h-full",  id: "user_form" ) do |form| %>
+
+      <div class= "px-10 py-6 overflow-auto flex-grow">
+          <% if user.errors.any? %>  
+            <div class="rounded-md bg-red-50 p-4 my-4">
+              <div class="flex">
+
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <h2 class="text-sm font-medium text-red-800"><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h2>
+
+                  <ul>
+                    <% user.errors.each do |error| %>
+                      <li><h3 class="text-sm font-medium text-red-800"><%= error.full_message %></h3></li>
+                    <% end %>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+          <% end %>
+
+
+
+          
+            <div class="w-full mb-5" > 
+              <%= form.label :first_name, "First Name", class: "block text-xs font-medium leading-6 text-gray-500"  %>
+              <div class="mt-1">
+              <%= form.text_field :first_name, class:"block w-full rounded-md border-0 py-1.5 text-gray-500 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+              </div>
+            </div>
+
+            <div class="w-full mb-5">
+              <%= form.label :last_name, "Last Name",  class: "block text-xs font-medium leading-6 text-gray-500" %>
+              <div class="mt-1">
+              <%= form.text_field :last_name, class:"block w-full rounded-md border-0 py-1.5 text-gray-500 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+              </div>
+            </div>       
+
+            <div class="w-full mb-5">
+              <%= form.label :email, "Email Address",class: "block text-xs font-medium leading-6 text-gray-500" %>
+              <div class="mt-1">
+              <%= form.text_field :email, class:"block w-full rounded-md border-0 py-1.5 text-gray-500 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" %>
+              </div>
+            </div>
+          
+            <div class="flex mb-5 gap-3">
+              <div class="w-full">
+                <%= form.label :onboarding_date, "Start Date",class: "block text-xs text-gray-500 font-medium" %>
+                <div class="mt-1">
+                <%= form.date_field :onboarding_date, class:"appearance-none block w-full text-gray-500 border border-gray-300  rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white" %>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <%= form.label :offboarding_date, "End Date",class: "block text-xs text-gray-500 font-medium" %>
+                <div class="mt-1">
+                <%= form.date_field :offboarding_date, class:"appearance-none block w-full  text-gray-500 border border-gray-300  rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white" %>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full mb-5 dropdown">
+              <%= form.label :employment_type, "Employment Type", class: "block text-xs text-gray-500 font-medium" %>
+              <div class="mt-2">
+              <%= form.select :employment_type, User.employment_types.keys.map {|key| [key.humanize, key]}, selected: @user.employment_type || :contractor%>
+              </div>
+            </div>
+
+            <div class="w-full mb-5 dropdown">
+              <%= form.label :group_id, "Group", class: "block text-xs text-gray-500 font-medium" %>
+              <div class="mt-2">
+              <%= form.collection_select :group_id, Group.all, :id, :name, prompt: "Select Group" ,class:"appearance-none block w-full  text-gray-500 border border-gray-300 rounded py-2 px-2 mb-3 leading-tight focus:outline-none focus:bg-white text-sm",  placeholder:"Engineering" %>
+              </div>
+            </div>
+
+      </div>
+
+      <div class="border-gray-200 mt-auto px-4 py-4 sm:px-6 border-t flex-none">
+        <div class="flex justify-end space-x-3">
+          <%= link_to "Cancel", "#",  data: {action: "click->modal#closeModal", turbo_frame: "_top"}, class:" py-2.5 px-4 text-sm font-semibold text-gray-900 my-3  rounded py-2 px-3 hover:bg-gray-200 hover:text-gray-500 transition duration-300 ease" %>
+          <% if user.new_record? %>
+            <%= form.submit "Send Invite", class:"bg-black text-white text-sm font-semibold my-3 border rounded-md py-2.5 px-4 hover:bg-gray-700  transition duration-300 ease	"%>
+          <% else %>
+            <%= form.submit "Save User", class:"bg-black text-white text-sm font-semibold my-3 border rounded-md py-2.5 px-4 hover:bg-gray-700  transition duration-300 ease	"%>
+          <%end%>
+
+        </div>
+      </div>
+<% end %>
+
+

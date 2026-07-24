@@ -1,0 +1,20 @@
+<tr>
+  <td class="whitespace-nowrap border-b border-gray-200 py-4 pl-4 pr-3 text-sm font-medium sm:pl-6 lg:pl-8">
+
+  <p class="text-gray-600 leading-5"> <%= vendor.name %></p>
+  </td>
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-sm text-black font-semibold sm:table-cell capitalize"><%= vendor.owner_name %></td>
+  
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 text-sm text-gray-600 sm:table-cell text-left"><span class="rounded-xl  text-xs border border-gray-200 py-1 px-2.5"> <span class= "text-base <%=set_empt_status(vendor.active)%>"> &#x2022;</span> <span class="capitalize">&nbsp <%= vendor.active%></span></span></td>  
+  <td class="whitespace-nowrap border-b border-gray-200 hidden px-3 py-4 lg:table-cell text-sm text-gray-600 font-medium"> <%= vendor.risk%></td>
+  <td class="whitespace-nowrap border-b border-gray-200 px-3 py-4 text-sm text-gray-600/80 "><span class="flex items-center">  <%= vendor.last_review%> </span></td>
+  <td class="relative whitespace-nowrap border-b border-gray-200 py-4 pr-4 pl-3 text-right text-sm sm:pr-8 lg:pr-8">
+     <span>
+          <svg  width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13Z" stroke="#656363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12C18 12.5523 18.4477 13 19 13Z" stroke="#656363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12C4 12.5523 4.44772 13 5 13Z" stroke="#656363" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+  </td>
+</tr>

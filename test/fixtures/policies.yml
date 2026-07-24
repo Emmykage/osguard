@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  review_period: 
+  next_review_data: 2023-07-29 02:13:35
+
+two:
+  name: MyString
+  description: MyText
+  review_period: 
+  next_review_data: 2023-07-29 02:13:35

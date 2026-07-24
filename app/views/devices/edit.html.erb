@@ -1,0 +1,22 @@
+<%= turbo_frame_tag "modal" do %>
+<div  data-controller="slider" class="w-full left-0 top-0 min-h-screen z-50 fixed bg-black/[.60] transition duration-100 ease-linear">
+
+  <div class="max-w-md h-screen opacity-100 bg-white ml-auto px-6 flex flex-col ">
+    <div class="flex items-center ">
+      <h1 class="font-semibold text-2xl flex-1 border-b p-5 border-gray-400">Edit Device Details </h1> 
+       <%= link_to "#",   data: { controller: "slider", action: "slider#close"}, class:"text-gray-300" do %>
+        <svg class=" h-4 w-4 shrink-0" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" x="0px" y="0px" width="8" height="8" viewBox="0 0 24 24">
+        <path d="M 4.7070312 3.2929688 L 3.2929688 4.7070312 L 10.585938 12 L 3.2929688 19.292969 L 4.7070312 20.707031 L 12 13.414062 L 19.292969 20.707031 L 20.707031 19.292969 L 13.414062 12 L 20.707031 4.7070312 L 19.292969 3.2929688 L 12 10.585938 L 4.7070312 3.2929688 z"></path>
+        </svg>
+      <%end%>
+    </div>
+    <div class="px-4 my-10 mx-5 flex flex-col flex-1">
+      <%= render "form", device: @device%>
+
+    </div>   
+
+  </div>
+
+</div>
+
+<%end%>

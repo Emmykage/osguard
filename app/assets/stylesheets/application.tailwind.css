@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+@import 'actiontext.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .right-custom {
+    right: 200%; /* You can adjust the value as needed */
+  }
+  .osguard-blue{
+    color: #1959A6;
+  }
+}
+
+
+.pagy {
+  @apply isolate inline-flex -space-x-px rounded-md shadow-sm;
+  .page {
+    a {
+      @apply relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0;
+      &:hover {
+        @apply bg-gray-300;
+      }
+    }
+    &.active a {
+      @apply relative z-10 inline-flex items-center bg-btn-blue px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600;
+    }
+    &.disabled a {
+      @apply text-gray-300 bg-gray-100 cursor-default;
+    }
+    &.prev a{
+      @apply relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0;
+      &:hover {
+        @apply bg-gray-300;
+      }
+    }
+    &.next a{
+      @apply relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0;
+      &:hover {
+        @apply bg-gray-300;
+      }
+    }
+    &.gap { }  /* if you need to customize it */
+  }
+  .pagy-combo-input, &.pagy-items-selector-js {
+    @apply inline-block bg-gray-200 rounded-lg px-3 py-0.5;
+    input {
+      @apply bg-gray-100 border-none rounded-md;
+    }
+  }
+}
